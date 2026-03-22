@@ -1,0 +1,147 @@
+Sat Mar 21 19:44:48 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 570.195.03             Driver Version: 570.195.03     CUDA Version: 12.8     |
+|-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA L40S                    On  |   00000000:21:00.0 Off |                    0 |
+| N/A   30C    P8             32W /  350W |       0MiB /  46068MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+|   1  NVIDIA L40S                    On  |   00000000:41:00.0 Off |                    0 |
+| N/A   29C    P8             34W /  350W |       0MiB /  46068MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+|   2  NVIDIA L40S                    On  |   00000000:61:00.0 Off |                    0 |
+| N/A   27C    P8             33W /  350W |       0MiB /  46068MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+|   3  NVIDIA L40S                    On  |   00000000:81:00.0 Off |                    0 |
+| N/A   29C    P8             33W /  350W |       0MiB /  46068MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+                                                                                         
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+W0321 19:44:59.197000 1534119 site-packages/torch/distributed/run.py:774] 
+W0321 19:44:59.197000 1534119 site-packages/torch/distributed/run.py:774] *****************************************
+W0321 19:44:59.197000 1534119 site-packages/torch/distributed/run.py:774] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W0321 19:44:59.197000 1534119 site-packages/torch/distributed/run.py:774] *****************************************
+Warning: The cache directory for DeepSpeed Triton autotune, /u/tucnguye/.triton/autotune, appears to be on an NFS system. While this is generally acceptable, if you experience slowdowns or hanging when DeepSpeed exits, it is recommended to set the TRITON_CACHE_DIR environment variable to a non-NFS path.
+Warning: The cache directory for DeepSpeed Triton autotune, /u/tucnguye/.triton/autotune, appears to be on an NFS system. While this is generally acceptable, if you experience slowdowns or hanging when DeepSpeed exits, it is recommended to set the TRITON_CACHE_DIR environment variable to a non-NFS path.
+Warning: The cache directory for DeepSpeed Triton autotune, /u/tucnguye/.triton/autotune, appears to be on an NFS system. While this is generally acceptable, if you experience slowdowns or hanging when DeepSpeed exits, it is recommended to set the TRITON_CACHE_DIR environment variable to a non-NFS path.
+Warning: The cache directory for DeepSpeed Triton autotune, /u/tucnguye/.triton/autotune, appears to be on an NFS system. While this is generally acceptable, if you experience slowdowns or hanging when DeepSpeed exits, it is recommended to set the TRITON_CACHE_DIR environment variable to a non-NFS path.
+<string>:24: FutureWarning: `torch_dtype` is deprecated and will be removed in version 0.27.0, please use `dtype` instead.
+
+================================================================================
+RUN CONFIGURATION
+================================================================================
+WandB Run Name: qwen31b_gen1024_fixteacher_temp11_forwardbeta0_clip005_lr5e-6_bs32
+Output Directory: /data/project/le-lab/Streaming_TTA/OPSD/output/qwen31b_gen1024_fixteacher_temp11_forwardbeta0_clip005
+================================================================================
+
+
+================================================================================
+Loading model with dtype: torch.bfloat16
+Using attention implementation: flash_attention_2
+================================================================================
+
+<string>:24: FutureWarning: `torch_dtype` is deprecated and will be removed in version 0.27.0, please use `dtype` instead.
+
+================================================================================
+RUN CONFIGURATION
+================================================================================
+WandB Run Name: qwen31b_gen1024_fixteacher_temp11_forwardbeta0_clip005_lr5e-6_bs32
+Output Directory: /data/project/le-lab/Streaming_TTA/OPSD/output/qwen31b_gen1024_fixteacher_temp11_forwardbeta0_clip005
+================================================================================
+
+
+================================================================================
+Loading model with dtype: torch.bfloat16
+Using attention implementation: flash_attention_2
+================================================================================
+
+<string>:24: FutureWarning: `torch_dtype` is deprecated and will be removed in version 0.27.0, please use `dtype` instead.
+
+================================================================================
+RUN CONFIGURATION
+================================================================================
+WandB Run Name: qwen31b_gen1024_fixteacher_temp11_forwardbeta0_clip005_lr5e-6_bs32
+Output Directory: /data/project/le-lab/Streaming_TTA/OPSD/output/qwen31b_gen1024_fixteacher_temp11_forwardbeta0_clip005
+================================================================================
+
+
+================================================================================
+Loading model with dtype: torch.bfloat16
+Using attention implementation: flash_attention_2
+================================================================================
+
+<string>:24: FutureWarning: `torch_dtype` is deprecated and will be removed in version 0.27.0, please use `dtype` instead.
+
+================================================================================
+RUN CONFIGURATION
+================================================================================
+WandB Run Name: qwen31b_gen1024_fixteacher_temp11_forwardbeta0_clip005_lr5e-6_bs32
+Output Directory: /data/project/le-lab/Streaming_TTA/OPSD/output/qwen31b_gen1024_fixteacher_temp11_forwardbeta0_clip005
+================================================================================
+
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/data/project/le-lab/Streaming_TTA/OPSD/opsd_train.py", line 158, in <module>
+[rank0]:     wandb.init(
+[rank0]:   File "/data/project/le-lab/conda_env/opsd/lib/python3.10/site-packages/wandb/sdk/wandb_init.py", line 1598, in init
+[rank0]:     wandb._sentry.reraise(e)
+[rank0]:   File "/data/project/le-lab/conda_env/opsd/lib/python3.10/site-packages/wandb/analytics/sentry.py", line 162, in reraise
+[rank0]:     raise exc.with_traceback(sys.exc_info()[2])
+[rank0]:   File "/data/project/le-lab/conda_env/opsd/lib/python3.10/site-packages/wandb/sdk/wandb_init.py", line 1520, in init
+[rank0]:     wi.maybe_login(init_settings)
+[rank0]:   File "/data/project/le-lab/conda_env/opsd/lib/python3.10/site-packages/wandb/sdk/wandb_init.py", line 191, in maybe_login
+[rank0]:     wandb_login._login(
+[rank0]:   File "/data/project/le-lab/conda_env/opsd/lib/python3.10/site-packages/wandb/sdk/wandb_login.py", line 320, in _login
+[rank0]:     key, key_status = wlogin.prompt_api_key(referrer=referrer)
+[rank0]:   File "/data/project/le-lab/conda_env/opsd/lib/python3.10/site-packages/wandb/sdk/wandb_login.py", line 245, in prompt_api_key
+[rank0]:     raise UsageError("api_key not configured (no-tty). call " + directive)
+[rank0]: wandb.errors.errors.UsageError: api_key not configured (no-tty). call wandb.login(key=[your_api_key])
+[rank0]:[W321 19:45:26.066694365 ProcessGroupNCCL.cpp:1538] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+W0321 19:45:27.776000 1534119 site-packages/torch/distributed/elastic/multiprocessing/api.py:900] Sending process 1534176 closing signal SIGTERM
+W0321 19:45:27.780000 1534119 site-packages/torch/distributed/elastic/multiprocessing/api.py:900] Sending process 1534177 closing signal SIGTERM
+W0321 19:45:27.780000 1534119 site-packages/torch/distributed/elastic/multiprocessing/api.py:900] Sending process 1534178 closing signal SIGTERM
+E0321 19:45:28.115000 1534119 site-packages/torch/distributed/elastic/multiprocessing/api.py:874] failed (exitcode: 1) local_rank: 0 (pid: 1534175) of binary: /data/project/le-lab/conda_env/opsd/bin/python
+Warning: The cache directory for DeepSpeed Triton autotune, /u/tucnguye/.triton/autotune, appears to be on an NFS system. While this is generally acceptable, if you experience slowdowns or hanging when DeepSpeed exits, it is recommended to set the TRITON_CACHE_DIR environment variable to a non-NFS path.
+Traceback (most recent call last):
+  File "/data/project/le-lab/conda_env/opsd/bin/accelerate", line 6, in <module>
+    sys.exit(main())
+  File "/data/project/le-lab/conda_env/opsd/lib/python3.10/site-packages/accelerate/commands/accelerate_cli.py", line 50, in main
+    args.func(args)
+  File "/data/project/le-lab/conda_env/opsd/lib/python3.10/site-packages/accelerate/commands/launch.py", line 1220, in launch_command
+    deepspeed_launcher(args)
+  File "/data/project/le-lab/conda_env/opsd/lib/python3.10/site-packages/accelerate/commands/launch.py", line 906, in deepspeed_launcher
+    distrib_run.run(args)
+  File "/data/project/le-lab/conda_env/opsd/lib/python3.10/site-packages/torch/distributed/run.py", line 892, in run
+    elastic_launch(
+  File "/data/project/le-lab/conda_env/opsd/lib/python3.10/site-packages/torch/distributed/launcher/api.py", line 143, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+  File "/data/project/le-lab/conda_env/opsd/lib/python3.10/site-packages/torch/distributed/launcher/api.py", line 277, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+opsd_train.py FAILED
+------------------------------------------------------------
+Failures:
+  <NO_OTHER_FAILURES>
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-03-21_19:45:27
+  host      : lair-g3
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 1534175)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================

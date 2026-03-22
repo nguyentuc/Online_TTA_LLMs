@@ -1,16 +1,35 @@
+#!/bin/bash
+
+#SBATCH --account=le-lab
+#SBATCH --gres=gpu:L40S:4
+#SBATCH --mem=100GB
+#SBATCH --time=48:00:00
+#SBATCH --partition=general
+#SBATCH --output=opsd_qwen1.7b-%j.out
+#SBATCH --mail-type=END,FAIL
+#SBATCH --mail-user=tucnguye@iu.edu
+
+nvidia-smi
+
+eval "$(conda shell.bash hook)"
+conda activate /data/project/le-lab/conda_env/opsd
+
+cd /data/project/le-lab/Streaming_TTA/OPSD
+export WANDB_API_KEY= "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"
+
 accelerate launch \
     --config_file accelerate.yaml \
     --num_processes 4 \
     --gradient_accumulation_steps 2 \
     --main_process_port 12949 \
     opsd_train.py \
-    --model_name_or_path /data0/shared/Qwen3-1.7B \
+    --model_name_or_path /data/project/le-lab/cache/Qwen3-1.7B/ \
     --learning_rate 5e-6 \
     --max_grad_norm 0.1 \
     --per_device_train_batch_size 4 \
     --gradient_checkpointing \
     --gradient_accumulation_steps 2 \
-    --output_dir  /data0/siyanz/opsd/ \
+    --output_dir  /data/project/le-lab/Streaming_TTA/OPSD/output/ \
     --run_config qwen31b_gen1024_fixteacher_temp11_forwardbeta0_clip005 \
     --num_train_epochs 30 \
     --max_completion_length 1024 \

@@ -1,38 +1,16 @@
 # Self-Distilled Reasoner: On-Policy Self-Distillation for Large Language Models
 
-
-<p align="center">
-<a href="https://arxiv.org/abs/2601.18734"><img src="https://img.shields.io/badge/arXiv-2601.18734-b31b1b.svg"></a>
-<a href="https://siyan-zhao.github.io/blog/2026/opsd/"><img src="https://img.shields.io/badge/Blog-Post-blue.svg"></a>
-</p>
-
----
 ## Overview
-
 **On-Policy Self-Distillation (OPSD)** trains a single model to act as both student and teacher by conditioning on different contexts — the student sees only the problem, while the teacher additionally sees the ground-truth solution — and performs token-level distribution matching along the student's own on-policy trajectories.
 
-
-## Updates
-
-- **Mar 18, 2026**: Released updated code. 
-
-  (1) Fixed chat template and zero2 bugs (see [template issue](https://github.com/huggingface/trl/issues/5241)), we re-ran experiments with updated results (detailed results & ablations  to be updated on arxiv/blog shortly). The fixes yield improved OPSD performance, most notably on Qwen3-1.7B.
-
-  (2) Added a new training stabilization strategy 🚀: per-token point-wise KL clipping. We find style tokens (such as 'wait', 'think') can exhibit 6–15× higher KL divergence than math-related tokens, and dominates the training signal. Clipping stablizes training and improves performance.
-
-
--  **Mar 3, 2026**: Initial code release.
-
 ## Installation
-
-
 ```bash
-conda env create -f environment.yml
-conda activate opsd
-```
+conda env create -f environment.yml --prefix /data/project/le-lab/conda_env/opsd
+conda activate /data/project/le-lab/conda_env/opsd
+srun --account=le-lab --gres=gpu:H100:1 --pty bash
+pip install flash-attn --no-build-isolation --no-cache-dir
 
-```bash
-pip install flash-attn==2.8.3 --no-build-isolation
+huggingface-cli download Qwen/Qwen3-1.7B --local-dir /data/project/le-lab/cache/Qwen3-1.7B --local-dir-use-symlinks False
 ```
 If you encounter difficulties installing flash-attn, you can check the version matching your CUDA and PyTorch versions from the [flash-attention releases page](https://github.com/Dao-AILab/flash-attention/releases).
 
